@@ -1,0 +1,45 @@
+{
+ "thinking_off": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "391"
+  },
+  "finish_reason": "stop"
+ },
+ "thinking_on": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "391",
+   "reasoning_content": "User asks what is 17*23 reply number only. Compute 17*23 = 391. Check: 17*20=340, 17*3=51, total 391. Or 23*17 = 391. Respond just \"391\". No additional text. Ensure exact number only. Could include 391. Yes."
+  },
+  "finish_reason": "stop"
+ },
+ "tool_call": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Melbourne\",\"unit\":\"c\"}"
+     },
+     "id": "0XlbI8w5zgihtJ359daWhLT0nKJCuaXb"
+    }
+   ]
+  },
+  "finish_reason": "tool_calls"
+ },
+ "tool_result": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "The weather in Melbourne is currently 18\u00b0C with light rain."
+  },
+  "finish_reason": "stop"
+ }
+}

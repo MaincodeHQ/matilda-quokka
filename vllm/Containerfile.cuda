@@ -1,0 +1,17 @@
+# Matilda Quokka 1 on NVIDIA GPUs (CUDA). Same vLLM release as the tested ROCm image; not run on NVIDIA hardware yet.
+ARG BASE_IMAGE=docker.io/vllm/vllm-openai:v0.23.0
+FROM ${BASE_IMAGE}
+
+COPY plugin /opt/matilda-quokka-vllm
+RUN pip install --no-cache-dir --no-deps /opt/matilda-quokka-vllm \
+ && python3 -c "from importlib.metadata import entry_points; assert 'matilda_quokka' in {e.name for e in entry_points(group='vllm.general_plugins')}"
+COPY --chmod=755 quokka-serve /usr/local/bin/quokka-serve
+
+ENV QUOKKA_DEFAULT_ARGS="--served-model-name Matilda-Quokka-1 --max-num-seqs 64 --enable-prefix-caching --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder"
+
+LABEL org.opencontainers.image.title="Matilda Quokka 1 vLLM server (CUDA)" \
+      org.opencontainers.image.vendor="Maincode" \
+      org.opencontainers.image.licenses="Apache-2.0"
+EXPOSE 8000
+ENTRYPOINT ["quokka-serve"]
+CMD []

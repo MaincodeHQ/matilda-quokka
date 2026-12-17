@@ -1,0 +1,19 @@
+# Recorded 2026-12-14: ROCm image (vLLM 0.23.0, defaults only) serving Maincode/Matilda-Quokka-1-40B on one AMD Instinct MI355X.
+# Greedy reference: the reference deployment (same vLLM release, previous plugin, original checkpoint), recorded with --greedy-out.
+# python3 test/smoke_test.py --base-url http://localhost:PORT --greedy-tokens 1024 --greedy-ref greedy_reference.json
+[PASS] /v1/models: id=Matilda-Quokka-1 max_model_len=262144
+[PASS] thinking on: reasoning separated: reasoning 204 chars, content='  391'
+[PASS] thinking on: correct answer
+[PASS] thinking off (chat_template_kwargs): reasoning=None content='391' completion_tokens=4
+[PASS] reasoning_effort reaches the chat template: (prompt, completion) tokens low=(56, 91) xhigh=(68, 85)
+[PASS] tool call returned as structured tool_calls: finish_reason=tool_calls calls=[('get_weather', '{"city": "Melbourne"}')] content=''
+[PASS] follow-up turn uses the tool result: content="  It's currently **17°C** in Melbourne with **light rain**. You might want to grab an umbrella if you're heading out!"
+greedy: [70, 186, 121, 52, 492] tokens per prompt
+[PASS] greedy prompt 0 matches reference token for token: 70 vs 70 tokens, first difference at -
+[PASS] greedy prompt 1 matches reference token for token: 186 vs 186 tokens, first difference at -
+[PASS] greedy prompt 2 matches reference token for token: 121 vs 121 tokens, first difference at -
+[PASS] greedy prompt 3 matches reference token for token: 52 vs 52 tokens, first difference at -
+[PASS] greedy prompt 4 matches reference token for token: 492 vs 492 tokens, first difference at -
+throughput: single stream 58.8 tok/s (1024 tokens in 17.4 s, including prefill)
+throughput: 32 concurrent streams 1120.5 tok/s aggregate (32768 tokens in 29.2 s)
+RESULT: ALL PASS

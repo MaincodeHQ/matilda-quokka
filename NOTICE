@@ -1,0 +1,7 @@
+Matilda Quokka 1 serving support
+Copyright 2026 Maincode
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+llamacpp/patches/ contains a patch to llama.cpp (https://github.com/ggml-org/llama.cpp), which is MIT licensed.
+The plugins extend vLLM and SGLang, both Apache 2.0, and are not affiliated with those projects.

@@ -1,0 +1,42 @@
+[
+ {
+  "prompt": "Explain in three sentences why the sky is blue.",
+  "thinking": false,
+  "len_a": 83,
+  "len_b": 83,
+  "identical": true,
+  "first_diff_token": null,
+  "text_a": "Sunlight is composed of all colors of the visible spectrum, each with a different wavelength. When this light enters Earth's atmosphere, it collides with gas molecules and scatters in all directions, a phenomenon known as Rayleigh scattering. Because shorter wavelengths like blue and violet scatter much more strongly than longer wavelengths like red and orange, the blue light is dispersed across the sky, making it appear blue to our eyes.",
+  "text_b": "Sunlight is composed of all colors of the visible spectrum, each with a different wavelength. When this light enters Earth's atmosphere, it collides with gas molecules and scatters in all directions, a phenomenon known as Rayleigh scattering. Because shorter wavelengths like blue and violet scatter much more strongly than longer wavelengths like red and orange, the blue light is dispersed across the sky, making it appear blue to our eyes."
+ },
+ {
+  "prompt": "Write a Python function that returns the n-th Fibonacci number iteratively.",
+  "thinking": false,
+  "len_a": 215,
+  "len_b": 215,
+  "identical": true,
+  "first_diff_token": null,
+  "text_a": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Return the n-th Fibonacci number iteratively.\n    \n    The Fibonacci sequence is defined as:\n    F(0) = 0\n    F(1) = 1\n    F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n        \n    Returns:\n        The n-th Fibonacci number.\n        \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    \n    return curr\n```",
+  "text_b": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    Return the n-th Fibonacci number iteratively.\n    \n    The Fibonacci sequence is defined as:\n    F(0) = 0\n    F(1) = 1\n    F(n) = F(n-1) + F(n-2) for n >= 2\n    \n    Args:\n        n: A non-negative integer representing the position in the Fibonacci sequence.\n        \n    Returns:\n        The n-th Fibonacci number.\n        \n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be a non-negative integer\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    \n    return curr\n```"
+ },
+ {
+  "prompt": "A farmer has 17 sheep and all but 9 run away. How many are left?",
+  "thinking": true,
+  "len_a": 49,
+  "len_b": 49,
+  "identical": true,
+  "first_diff_token": null,
+  "text_a": "We need answer simple riddle. User: \"A farmer has 17 sheep and all but 9 run away. How many are left?\" Need answer 9. Need final concise maybe explain.\n</think>\n\n9 sheep are left.",
+  "text_b": "We need answer simple riddle. User: \"A farmer has 17 sheep and all but 9 run away. How many are left?\" Need answer 9. Need final concise maybe explain.\n</think>\n\n9 sheep are left."
+ },
+ {
+  "prompt": "Translate to French: 'The library opens at nine and closes at five.'",
+  "thinking": false,
+  "len_a": 12,
+  "len_b": 12,
+  "identical": true,
+  "first_diff_token": null,
+  "text_a": "La biblioth\u00e8que ouvre \u00e0 neuf heures et ferme \u00e0 cinq heures.",
+  "text_b": "La biblioth\u00e8que ouvre \u00e0 neuf heures et ferme \u00e0 cinq heures."
+ }
+]

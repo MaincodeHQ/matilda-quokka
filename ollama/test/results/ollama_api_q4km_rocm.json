@@ -1,0 +1,44 @@
+{
+ "think_off": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "391"
+  }
+ },
+ "think_on": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "391",
+   "thinking": "I need to respond with just the number. Compute 17*23 = (20-3)*23 = 460-69=391. Could verify 17*20=340, 17*3=51, total 391. Reply \"391\" only."
+  }
+ },
+ "tool_call": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "Y9Teo1ybTlUxY9ZuOIIcA0J7KkZmkCxV",
+     "function": {
+      "index": 0,
+      "name": "get_weather",
+      "arguments": {
+       "city": "Melbourne",
+       "unit": "c"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "tool_result": {
+  "pass": true,
+  "message": {
+   "role": "assistant",
+   "content": "The weather in Melbourne is currently 18\u00b0C with light rain."
+  }
+ }
+}

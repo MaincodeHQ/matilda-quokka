@@ -1,0 +1,26 @@
+# llama-server for Matilda Quokka 1 (CPU). Build from this folder:
+#   podman build -t matilda-quokka-1-llama-server:cpu -f Containerfile .
+ARG UBUNTU_VERSION=24.04
+
+FROM docker.io/library/ubuntu:${UBUNTU_VERSION} AS build
+ARG JOBS=16
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake git ca-certificates libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY patches/ patches/
+COPY fetch-and-patch.sh ./
+RUN ./fetch-and-patch.sh /src/llama.cpp
+RUN cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON \
+        -DLLAMA_BUILD_TESTS=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
+    && cmake --build build -j "$JOBS" \
+    && mkdir -p /out && cp build/bin/llama-server build/bin/llama-cli build/bin/llama-quantize /out/ \
+    && find build -name "*.so*" -exec cp -P {} /out/ \;
+
+FROM docker.io/library/ubuntu:${UBUNTU_VERSION} AS server
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libssl3 curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /out/ /app/
+WORKDIR /app
+ENV LD_LIBRARY_PATH=/app LLAMA_ARG_HOST=0.0.0.0 LLAMA_ARG_PORT=8080
+HEALTHCHECK CMD [ "curl", "-f", "http://localhost:8080/health" ]
+ENTRYPOINT [ "/app/llama-server" ]

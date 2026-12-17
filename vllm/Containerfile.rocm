@@ -1,0 +1,19 @@
+# Matilda Quokka 1 on AMD Instinct (ROCm). Tested on MI355X (gfx950) with vLLM 0.23.0.
+ARG BASE_IMAGE=docker.io/vllm/vllm-openai-rocm:v0.23.0
+FROM ${BASE_IMAGE}
+
+COPY plugin /opt/matilda-quokka-vllm
+RUN pip install --no-cache-dir --no-deps /opt/matilda-quokka-vllm \
+ && python -c "from importlib.metadata import entry_points; assert 'matilda_quokka' in {e.name for e in entry_points(group='vllm.general_plugins')}"
+COPY --chmod=755 quokka-serve /usr/local/bin/quokka-serve
+
+# AITER kernels in this image produce wrong output for this model; TRITON_ATTN with 1024-token blocks is the tested recipe.
+ENV VLLM_ROCM_USE_AITER=0 \
+    QUOKKA_DEFAULT_ARGS="--served-model-name Matilda-Quokka-1 --max-num-seqs 64 --attention-backend TRITON_ATTN --block-size 1024 --enable-prefix-caching --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder"
+
+LABEL org.opencontainers.image.title="Matilda Quokka 1 vLLM server (ROCm)" \
+      org.opencontainers.image.vendor="Maincode" \
+      org.opencontainers.image.licenses="Apache-2.0"
+EXPOSE 8000
+ENTRYPOINT ["quokka-serve"]
+CMD []

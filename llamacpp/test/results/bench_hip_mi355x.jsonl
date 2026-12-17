@@ -1,0 +1,3 @@
+{"label": "hip-mi355x-bf16", "prompt_tokens": 2083, "prefill_tok_s": 3673.7, "gen_tokens": 256, "decode_tok_s": 31.1}
+{"label": "hip-mi355x-q8_0", "prompt_tokens": 2083, "prefill_tok_s": 3152.4, "gen_tokens": 256, "decode_tok_s": 57.11}
+{"label": "hip-mi355x-q4_k_m", "prompt_tokens": 2083, "prefill_tok_s": 2793.7, "gen_tokens": 256, "decode_tok_s": 71.31}

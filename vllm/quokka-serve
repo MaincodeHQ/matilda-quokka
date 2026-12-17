@@ -1,0 +1,3 @@
+#!/bin/sh
+# Image defaults come first so any flag passed to `podman run IMAGE ...` overrides them.
+exec vllm serve $QUOKKA_DEFAULT_ARGS "$@"

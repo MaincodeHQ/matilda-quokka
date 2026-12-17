@@ -1,0 +1,85 @@
+wikitext-2 test, 40 chunks x 512 tokens, ROCm (MI355X), llama-perplexity; KL divergence against the BF16 GGUF
+BF16:
+Final estimate: PPL = 5.2122 +/- 0.11810
+== Q8_0
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   5.210259 ±   0.118014
+Mean PPL(base)                :   5.207822 ±   0.117697
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.97%
+Mean ln(PPL(Q)/PPL(base))     :   0.000468 ±   0.000564
+Mean PPL(Q)/PPL(base)         :   1.000468 ±   0.000565
+Mean PPL(Q)-PPL(base)         :   0.002437 ±   0.002945
+
+====== KL divergence statistics ======
+Mean    KLD:   0.000538 ±   0.000017
+Maximum KLD:   0.117378
+99.9%   KLD:   0.016929
+99.0%   KLD:   0.004114
+95.0%   KLD:   0.001643
+90.0%   KLD:   0.001097
+Median  KLD:   0.000288
+10.0%   KLD:   0.000003
+ 5.0%   KLD:   0.000001
+ 1.0%   KLD:  -0.000002
+ 0.1%   KLD:  -0.000012
+Minimum KLD:  -0.000136
+
+====== Token probability statistics ======
+Mean    Δp: -0.002 ± 0.007 %
+Maximum Δp: 12.667%
+99.9%   Δp:  3.558%
+99.0%   Δp:  2.165%
+95.0%   Δp:  1.168%
+90.0%   Δp:  0.697%
+75.0%   Δp:  0.146%
+Median  Δp:  0.000%
+25.0%   Δp: -0.145%
+10.0%   Δp: -0.702%
+ 5.0%   Δp: -1.164%
+ 1.0%   Δp: -2.257%
+ 0.1%   Δp: -4.537%
+Minimum Δp: -10.327%
+RMS Δp    :  0.750 ± 0.019 %
+Same top p: 98.363 ± 0.126 %
+
+== Q4_K_M
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   5.272894 ±   0.119716
+Mean PPL(base)                :   5.207822 ±   0.117697
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.51%
+Mean ln(PPL(Q)/PPL(base))     :   0.012418 ±   0.002243
+Mean PPL(Q)/PPL(base)         :   1.012495 ±   0.002271
+Mean PPL(Q)-PPL(base)         :   0.065072 ±   0.011912
+
+====== KL divergence statistics ======
+Mean    KLD:   0.019385 ±   0.000477
+Maximum KLD:   1.946759
+99.9%   KLD:   0.607492
+99.0%   KLD:   0.175268
+95.0%   KLD:   0.069912
+90.0%   KLD:   0.043513
+Median  KLD:   0.008239
+10.0%   KLD:   0.000146
+ 5.0%   KLD:   0.000038
+ 1.0%   KLD:   0.000004
+ 0.1%   KLD:  -0.000000
+Minimum KLD:  -0.000004
+
+====== Token probability statistics ======
+Mean    Δp: -0.271 ± 0.040 %
+Maximum Δp: 39.283%
+99.9%   Δp: 25.537%
+99.0%   Δp: 10.808%
+95.0%   Δp:  4.779%
+90.0%   Δp:  2.634%
+75.0%   Δp:  0.472%
+Median  Δp: -0.010%
+25.0%   Δp: -0.875%
+10.0%   Δp: -3.485%
+ 5.0%   Δp: -5.812%
+ 1.0%   Δp: -13.717%
+ 0.1%   Δp: -31.183%
+Minimum Δp: -64.529%
+RMS Δp    :  4.095 ± 0.124 %
+Same top p: 94.186 ± 0.232 %
+

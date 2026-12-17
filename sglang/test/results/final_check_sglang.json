@@ -1,0 +1,44 @@
+{
+ "thinking_on": {
+  "content": "\n\n391",
+  "reasoning": "I need respond to the user's simple arithmetic with only the number. 17*23 = (17*20)+(17*3)=340+51=391. Or 23*(10+7)=230+161=391. Respond exactly 391, no explanation, no period? The instruction \"Answer with the number only.\" So respond `391`. Ensure no extra text. Done.\n",
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 68,
+   "total_tokens": 177,
+   "completion_tokens": 109,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 104,
+   "completion_tokens_details": {
+    "reasoning_tokens": 104
+   }
+  },
+  "ok": true
+ },
+ "thinking_off": {
+  "content": "391",
+  "reasoning": null,
+  "finish": "stop",
+  "ok": true
+ },
+ "tool_call": {
+  "content": "\n\n",
+  "tool_calls": [
+   {
+    "id": "call_27ebc0a3876e486da19798c9",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Melbourne\", \"unit\": \"c\"}"
+    }
+   }
+  ],
+  "finish": "tool_calls",
+  "ok": true
+ },
+ "tool_result": {
+  "content": "The weather in Melbourne is 18\u00b0C with light rain.",
+  "ok": true
+ }
+}

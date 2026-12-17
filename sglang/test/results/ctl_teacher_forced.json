@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "prompt": "Explain in three sentences why the sky is blue.",
+   "n": 83,
+   "mean_abs_dlogp": 0.011179869062256199,
+   "max_abs_dlogp": 0.07276606559753418
+  },
+  {
+   "prompt": "Write a Python function that returns the n-th Fibonacci number iteratively.",
+   "n": 215,
+   "mean_abs_dlogp": 0.0008155211746094834,
+   "max_abs_dlogp": 0.05047927796840668
+  },
+  {
+   "prompt": "A farmer has 17 sheep and all but 9 run away. How many are left?",
+   "n": 49,
+   "mean_abs_dlogp": 0.006922699026209297,
+   "max_abs_dlogp": 0.07890182733535767
+  },
+  {
+   "prompt": "Translate to French: 'The library opens at nine and closes at five.'",
+   "n": 12,
+   "mean_abs_dlogp": 0.000217523882080665,
+   "max_abs_dlogp": 0.0016039907932281494
+  }
+ ],
+ "all": {
+  "tokens": 359,
+  "mean_abs_dlogp": 0.004025316778767485,
+  "max_abs_dlogp": 0.07890182733535767
+ }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matilda-quokka-vllm"
+version = "1.0.0"
+description = "vLLM plugin that serves Matilda Quokka 1 (a Retrofit Transformer built from hybrid linear/full-attention layers and a Relay layer)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Maincode" }]
+requires-python = ">=3.10"
+# vLLM is not listed so that installing the plugin never replaces the vLLM build already in the environment.
+dependencies = []
+classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Model = "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+
+[project.entry-points."vllm.general_plugins"]
+matilda_quokka = "matilda_quokka_vllm:register"
+
+[tool.setuptools]
+packages = ["matilda_quokka_vllm"]
+license-files = ["LICENSE"]

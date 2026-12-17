@@ -1,0 +1,16 @@
+[PASS] /v1/models: id=Matilda-Quokka-1 max_model_len=262144
+[PASS] thinking on: reasoning separated: reasoning 136 chars, content='  391'
+[PASS] thinking on: correct answer
+[PASS] thinking off (chat_template_kwargs): reasoning=None content='391' completion_tokens=4
+[PASS] reasoning_effort reaches the chat template: (prompt, completion) tokens low=(56, 48) xhigh=(68, 88)
+[PASS] tool call returned as structured tool_calls: finish_reason=tool_calls calls=[('get_weather', '{"city": "Melbourne"}')] content=''
+[PASS] follow-up turn uses the tool result: content='  It’s currently **17°C** in Melbourne with **light rain**. You might want to grab an umbrella if you’re heading out.'
+greedy: [66, 133, 126, 53, 301] tokens per prompt
+[FAIL] greedy prompt 0 matches reference token for token: 66 vs 70 tokens, first difference at 24
+[FAIL] greedy prompt 1 matches reference token for token: 133 vs 186 tokens, first difference at 6
+[FAIL] greedy prompt 2 matches reference token for token: 126 vs 121 tokens, first difference at 21
+[FAIL] greedy prompt 3 matches reference token for token: 53 vs 52 tokens, first difference at 7
+[FAIL] greedy prompt 4 matches reference token for token: 301 vs 492 tokens, first difference at 22
+throughput: single stream 44.4 tok/s (1024 tokens in 23.1 s, including prefill)
+throughput: 32 concurrent streams 1135.5 tok/s aggregate (32768 tokens in 28.9 s)
+RESULT: 5 FAILED: ['greedy prompt 0 matches reference token for token', 'greedy prompt 1 matches reference token for token', 'greedy prompt 2 matches reference token for token', 'greedy prompt 3 matches reference token for token', 'greedy prompt 4 matches reference token for token']

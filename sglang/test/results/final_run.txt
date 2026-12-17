@@ -1,0 +1,29 @@
+=== tokenizer
+OK   7 vs 7 tokens :: Hello, how are you today?
+DIFF 27 vs 38 tokens :: नमस्ते, आप कैसे हैं? मैं ठीक हूँ। क्षत्रिय, द्वार, हिन्दी
+   sglang [58069, 84237, 150104, 153348, 11, 155569, 238079, 171094, 30, 198564, 193520, 42201, 62516, 81399, 148809, 153113, 154845, 165216, 150422, 153503, 11, 165624, 148504, 11, 190488, 150127, 177453] 
+   vllm   [58069, 84237, 75681, 196965, 33228, 11, 155569, 46215, 148978, 75681, 33228, 81399, 153357, 30, 88077, 153357, 193520, 42201, 62516, 81399, 148809, 153113, 154845, 46215, 157451, 76519, 148514, 153503, 11, 148799, 156232, 148504, 11, 81399, 181077, 28640, 148651, 42201]
+DIFF 11 vs 22 tokens :: สวัสดีครับ วันนี้อากาศดีมาก น้ำใจ ผู้ใหญ่
+   sglang [34469, 168607, 153295, 171512, 203245, 150816, 219475, 160841, 148692, 152251, 151494] 
+   vllm   [34469, 35982, 22547, 149082, 27399, 148323, 80665, 152350, 64020, 19571, 148416, 156104, 35804, 27399, 149196, 148583, 148949, 148692, 150430, 148438, 150990, 18064]
+OK   14 vs 14 tokens :: Ça va? Привет! 你好，世界。🙂 ありがとう
+tokenizer FAIL
+=== greedy
+identical=True first_diff=None len=69/69 :: Explain in three sentences why the sky is blue.
+identical=True first_diff=None len=185/185 :: Write a Python function that returns the n-th Fibo
+identical=False first_diff=104 len=162/173 :: A farmer has 17 sheep and all but 9 run away. How 
+identical=True first_diff=None len=12/12 :: Translate to French: 'The library opens at nine an
+=== margins
+pos 104: A [(' The', -1.5790268182754517), (' Respond', -1.5790268182754517)] gap 0.0000 | B [(' The', -1.5791480541229248), (' Respond', -1.5791480541229248)] gap 0.0000
+=== teacher-forced
+n=69 mean|dlogp|=0.0059 max=0.1109 :: Explain in three sentences why the sky is blue.
+n=185 mean|dlogp|=0.0032 max=0.0731 :: Write a Python function that returns the n-th Fibo
+n=173 mean|dlogp|=0.0100 max=0.0801 :: A farmer has 17 sheep and all but 9 run away. How 
+n=12 mean|dlogp|=0.0054 max=0.0637 :: Translate to French: 'The library opens at nine an
+ALL {'tokens': 439, 'mean_abs_dlogp': 0.006374943095838219, 'max_abs_dlogp': 0.11087846755981445}
+=== sglang functional checks
+thinking_on OK
+thinking_off OK
+tool_call OK
+tool_result OK
+ALLDONE

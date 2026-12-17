@@ -1,0 +1,15 @@
+# SGLang (CUDA) with Matilda Quokka 1 support. Not yet built or tested on NVIDIA hardware.
+#   podman build -t matilda-quokka-1-sglang -f Containerfile .
+#   podman run --gpus all --ipc=host -p 30000:30000 -v /path/to/Matilda-Quokka-1-40B:/model:ro matilda-quokka-1-sglang
+ARG BASE=docker.io/lmsysorg/sglang:v1.0.0
+FROM ${BASE}
+
+COPY plugin /opt/matilda-quokka-sglang
+RUN pip install --no-cache-dir --no-deps /opt/matilda-quokka-sglang
+# Build SGLang's Rust radix-tree extension now instead of at first server start (that needs network access).
+RUN python3 -c "import sglang.srt.mem_cache.rust_tree_core.extension"
+
+EXPOSE 30000
+ENTRYPOINT ["python3", "-m", "sglang.launch_server", "--model-path", "/model", "--served-model-name", "matilda-quokka-1", \
+            "--host", "0.0.0.0", "--port", "30000", "--reasoning-parser", "qwen3", "--tool-call-parser", "qwen3_coder"]
+CMD ["--tp-size", "1", "--context-length", "131072"]

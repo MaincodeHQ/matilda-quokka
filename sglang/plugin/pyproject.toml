@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matilda-quokka-sglang"
+version = "0.1.0"
+description = "SGLang model support for Matilda Quokka 1 (hybrid linear/full-attention layers with the Relay layer)"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+
+[project.entry-points."sglang.srt.plugins"]
+matilda_quokka = "matilda_quokka_sglang:register"
+
+[tool.setuptools]
+packages = ["matilda_quokka_sglang"]

@@ -1,0 +1,17 @@
+# Matilda Quokka 1 for Ollama. Needs an Ollama built with the Quokka llama.cpp patch (see README.md);
+# stock Ollama cannot load the `quokka` architecture.
+#   ollama create matilda-quokka-1 -f Modelfile
+FROM ./Matilda-Quokka-1-40B-Q4_K_M.gguf
+
+# No TEMPLATE on purpose: the chat template embedded in the GGUF (thinking on/off, tool calls) is run by
+# llama-server through Ollama's native chat path; `think` maps to the template's enable_thinking switch.
+
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER num_ctx 32768
+PARAMETER num_predict 32768
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>
+
+LICENSE """Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0"""

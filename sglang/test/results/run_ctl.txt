@@ -1,0 +1,10 @@
+identical=True first_diff=None len=83/83 :: Explain in three sentences why the sky is blue.
+identical=True first_diff=None len=215/215 :: Write a Python function that returns the n-th Fibo
+identical=True first_diff=None len=49/49 :: A farmer has 17 sheep and all but 9 run away. How 
+identical=True first_diff=None len=12/12 :: Translate to French: 'The library opens at nine an
+n=83 mean|dlogp|=0.0112 max=0.0728 :: Explain in three sentences why the sky is blue.
+n=215 mean|dlogp|=0.0008 max=0.0505 :: Write a Python function that returns the n-th Fibo
+n=49 mean|dlogp|=0.0069 max=0.0789 :: A farmer has 17 sheep and all but 9 run away. How 
+n=12 mean|dlogp|=0.0002 max=0.0016 :: Translate to French: 'The library opens at nine an
+ALL {'tokens': 359, 'mean_abs_dlogp': 0.004025316778767485, 'max_abs_dlogp': 0.07890182733535767}
+ALLDONE
