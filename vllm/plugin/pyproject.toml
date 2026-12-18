@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matilda-quokka-vllm"
-version = "1.0.0"
-description = "vLLM plugin that serves Matilda Quokka 1 (a Retrofit Transformer built from hybrid linear/full-attention layers and a Relay layer)"
+version = "1.1.0"
+description = "vLLM plugin that serves Matilda Quokka 1 (a Retrofit Transformer built from hybrid linear/full-attention layers and a Relay layer, with image input)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Maincode" }]

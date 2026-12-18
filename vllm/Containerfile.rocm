@@ -1,4 +1,5 @@
-# Matilda Quokka 1 on AMD Instinct (ROCm). Tested on MI355X (gfx950) with vLLM 0.23.0.
+# Matilda Quokka 1 on AMD Instinct (ROCm). Tested on MI355X (gfx950) with vLLM 0.23.0. Text and image input;
+# add --language-model-only to serve text only.
 ARG BASE_IMAGE=docker.io/vllm/vllm-openai-rocm:v0.23.0
 FROM ${BASE_IMAGE}
 

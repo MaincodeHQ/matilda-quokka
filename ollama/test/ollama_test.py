@@ -1,9 +1,12 @@
 """Checks a running Ollama with the model created from the Modelfile.
 
 Usage: python ollama_test.py http://127.0.0.1:11434 MODEL [out.json]
-Cases: /api/chat with think off, think on, a tool call and its result.
+Cases: /api/chat with think off, think on, a tool call and its result; with IMAGE=path (and IMAGE_EXPECT=text that the
+answer must contain) also a question about that image.
 """
+import base64
 import json
+import os
 import sys
 import urllib.request
 
@@ -37,6 +40,11 @@ def main():
         msgs += [m, {"role": "tool", "tool_name": "get_weather", "content": json.dumps({"temp_c": 18, "sky": "light rain"})}]
         m = chat({"messages": msgs, "tools": TOOLS, "think": False})["message"]
         res["tool_result"] = {"pass": "18" in m.get("content", "") and not m.get("tool_calls"), "message": m}
+    if os.environ.get("IMAGE"):
+        img = base64.b64encode(open(os.environ["IMAGE"], "rb").read()).decode()
+        msgs = [{"role": "user", "content": os.environ.get("IMAGE_PROMPT", "Describe this image."), "images": [img]}]
+        m = chat({"messages": msgs, "think": False})["message"]
+        res["image"] = {"pass": os.environ.get("IMAGE_EXPECT", "").lower() in m.get("content", "").lower() and bool(m.get("content")), "message": m}
     for k, v in res.items():
         print(f"{k}: {'PASS' if v['pass'] else 'FAIL'} {json.dumps(v['message'])[:300]}")
     if len(sys.argv) > 3:

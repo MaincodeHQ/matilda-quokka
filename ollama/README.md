@@ -24,7 +24,7 @@ support.
 ./build-ollama.sh ./work cuda_v13        # NVIDIA
 
 ./work/ollama/ollama serve &
-cp Modelfile /path/to/gguf/ && cd /path/to/gguf      # next to Matilda-Quokka-1-40B-Q4_K_M.gguf
+cp Modelfile /path/to/gguf/ && cd /path/to/gguf      # next to the Q4_K_M and mmproj GGUFs
 /path/to/work/ollama/ollama create matilda-quokka-1 -f Modelfile
 /path/to/work/ollama/ollama run matilda-quokka-1
 ```
@@ -35,6 +35,10 @@ The script pins Ollama commit `6c4c2f5299689ae20fda5a140368c459159185e8` (2026-1
 ## Modelfile
 
 - `FROM` the Q4_K_M GGUF (change it to Q8_0 or BF16 if memory allows; sizes in `../llamacpp/README.md`).
+- A second `FROM` adds the image projector, `Matilda-Quokka-1-40B-mmproj-F16.gguf`: Ollama stores it as the model's
+  projector layer, passes it to llama-server as `--mmproj`, and lists the `vision` capability. Images go in the
+  `images` field of a message (`/api/chat`), or `ollama run matilda-quokka-1 "Describe this image: ./photo.jpg"`.
+  Remove that line for a text-only model.
 - No `TEMPLATE`: the chat template embedded in the GGUF is used (`ollama show` reports `template source
   gguf_chat_template`, capabilities `tools`, `thinking`, `completion`). Ollama's `think` switch is passed to the template
   as `enable_thinking`; tool calls come back as `tool_calls`.
@@ -42,6 +46,13 @@ The script pins Ollama commit `6c4c2f5299689ae20fda5a140368c459159185e8` (2026-1
   supports 262,144, at 96 KiB of KV cache per token), stop on `<|im_end|>` and `<|endoftext|>`.
 
 ## Tested
+
+Image input (2026-12-18), with the Ollama built by `build-ollama.sh ./work` (CPU only) and the Q4_K_M GGUF plus the
+projector: `ollama create` with both `FROM` lines, `ollama show` (capabilities `tools`, `thinking`, `completion`,
+`vision`; projector `clip`, 460.73M parameters), and `test/ollama_test.py` with `IMAGE=...` (think off, think on, tool
+call, tool result and a question about a chart image): see `test/results/ollama_api_q4km_cpu_image.json`.
+
+Text (2026-12-14):
 
 With the Ollama built by `build-ollama.sh ... rocm_v7_2` on one AMD Instinct MI355X and the Q4_K_M GGUF
 (`test/ollama_test.py`, recorded in `test/results/`):
@@ -51,7 +62,7 @@ With the Ollama built by `build-ollama.sh ... rocm_v7_2` on one AMD Instinct MI3
   (`get_weather` with `{"city": "Melbourne", "unit": "c"}`) and the follow-up answer from the tool result: all pass.
 - Decode speed through `/api/generate`: 74 tok/s.
 
-Not tested: CUDA and CPU-only Ollama builds, Ollama's container image (`Dockerfile`), macOS/Windows, and publishing to
+Not tested: CUDA Ollama builds, image input on the ROCm Ollama build, Ollama's container image (`Dockerfile`), macOS/Windows, and publishing to
 the Ollama registry (stock Ollama clients pulling the model would not be able to run it).
 
 ## What would make it work in stock Ollama
@@ -60,3 +71,8 @@ the Ollama registry (stock Ollama clients pulling the model would not be able to
    that reuses llama.cpp's existing hybrid-model code, the Relay step in the graph, F32 for the Relay tensor in the quantiser).
 2. Wait for (or propose) an Ollama update of `LLAMA_CPP_VERSION` past that commit. No Ollama code change is needed for the
    model to load and chat; a renderer/parser entry would only be needed if Ollama should render prompts itself.
+
+## Changelog
+
+- 2026-12-18: image input added (Quokka image tower): the Modelfile also loads `Matilda-Quokka-1-40B-mmproj-F16.gguf`;
+  `test/ollama_test.py` has an optional image case.

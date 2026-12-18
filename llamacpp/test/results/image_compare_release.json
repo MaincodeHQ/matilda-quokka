@@ -1,0 +1,416 @@
+[
+ {
+  "id": "photo",
+  "prompt": "Describe this photo in two or three sentences.",
+  "answers": {
+   "ref": {
+    "content": "This black-and-white photograph captures three elegantly dressed figures posing outdoors in front of a large, light-coloured building with arched windows and a tower. The central man wears a striped blazer, white trousers and tall boots, while the woman on the left sports a patterned jacket, fringed skirt and wide-brimmed hat, and the woman on the right is clad in a dark coat with a fur collar and a cloche-style hat. The setting and attire suggest a formal or leisure occasion, possibly in a Mediterranean or colonial location during the early 20th century.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 448,
+     "total_tokens": 567,
+     "completion_tokens": 119,
+     "prompt_tokens_details": null
+    },
+    "seconds": 3.1
+   },
+   "q8_0": {
+    "content": "This black-and-white photograph captures three elegantly dressed figures posing outdoors in front of a large, light-coloured building with arched windows and a tower, likely in the 1920s or 1930s. The central man wears a striped blazer, white trousers and tall boots, holding a hat, while the woman on the left sports a patterned jacket, wide-brimmed hat and fringed skirt, and the woman on the right is clad in a dark coat with a fur collar and cloche hat. Their confident postures and fashionable attire suggest a moment of leisure or social prominence, possibly at a resort or estate.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 134,
+     "prompt_tokens": 448,
+     "total_tokens": 582,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 2.8,
+    "identical_to_ref": false,
+    "common_prefix_chars": 165,
+    "similarity": 0.3
+   },
+   "q4_k_m": {
+    "content": "This black-and-white photograph captures three elegantly dressed figures posing outdoors against a backdrop of a large, light-coloured building with arched windows. The central man wears a distinctive striped jacket, white trousers and tall boots, while the woman on the left sports a patterned jacket, a wide-brimmed hat and a fringed skirt. The woman on the right is clad in a dark dress with a fur stole and a cloche-style hat, suggesting the image dates from the 1920s or early 1930s.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 112,
+     "prompt_tokens": 448,
+     "total_tokens": 560,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 2.1,
+    "identical_to_ref": false,
+    "common_prefix_chars": 89,
+    "similarity": 0.387
+   },
+   "q8_0_maxtok16k": {
+    "content": "This black-and-white photograph captures three elegantly dressed figures posing outdoors in front of a large, light-coloured building with arched windows and a tower, likely in the 1920s or 1930s. The central man wears a striped blazer, white trousers and tall boots, holding a hat, while the woman on the left sports a patterned jacket, wide-brimmed hat and fringed skirt, and the woman on the right is clad in a dark coat with a fur collar and cloche hat. Their confident postures and fashionable attire suggest a moment of leisure or social prominence, possibly at a resort or estate.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 134,
+     "prompt_tokens": 448,
+     "total_tokens": 582,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 2.8,
+    "identical_to_ref": false,
+    "common_prefix_chars": 165,
+    "similarity": 0.3
+   }
+  }
+ },
+ {
+  "id": "chart",
+  "prompt": "List the three largest values in this chart with their labels, then give the difference between Lamb and Corn.",
+  "answers": {
+   "ref": {
+    "content": "Here are the three largest values from the chart:\n\n1. **Lamb**: 103.7\n2. **Corn**: 103.13\n3. **Barley**: 102.46\n\nThe difference between Lamb and Corn is:\n103.7 - 103.13 = **0.57**",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 548,
+     "total_tokens": 629,
+     "completion_tokens": 81,
+     "prompt_tokens_details": null
+    },
+    "seconds": 2.1
+   },
+   "q8_0": {
+    "content": "Here are the three largest values from the chart:\n\n1. **Lamb**: 103.7\n2. **Corn**: 103.13\n3. **Barley**: 102.46\n\nThe difference between Lamb and Corn is:\n103.7 - 103.13 = **0.57**",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 81,
+     "prompt_tokens": 548,
+     "total_tokens": 629,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.7,
+    "identical_to_ref": true,
+    "common_prefix_chars": 179,
+    "similarity": 1.0
+   },
+   "q4_k_m": {
+    "content": "Here are the three largest values from the chart:\n\n1. **Lamb**: 103.7\n2. **Corn**: 103.13\n3. **Barley**: 102.46\n\nThe difference between Lamb and Corn is:\n103.7 - 103.13 = **0.57**",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 81,
+     "prompt_tokens": 548,
+     "total_tokens": 629,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.4,
+    "identical_to_ref": true,
+    "common_prefix_chars": 179,
+    "similarity": 1.0
+   },
+   "q8_0_maxtok16k": {
+    "content": "Here are the three largest values from the chart:\n\n1. **Lamb**: 103.7\n2. **Corn**: 103.13\n3. **Barley**: 102.46\n\nThe difference between Lamb and Corn is:\n103.7 - 103.13 = **0.57**",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 81,
+     "prompt_tokens": 548,
+     "total_tokens": 629,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.7,
+    "identical_to_ref": true,
+    "common_prefix_chars": 179,
+    "similarity": 1.0
+   }
+  }
+ },
+ {
+  "id": "document",
+  "prompt": "What is the title of this document, and how many grass/straw pieces of matter are found in the core samples?",
+  "answers": {
+   "ref": {
+    "content": "The document is titled \"Foreign Matter Found In Core Samples.\" It reports that 2 pieces of grass/straw were found in the core samples.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 3696,
+     "total_tokens": 3727,
+     "completion_tokens": 31,
+     "prompt_tokens_details": null
+    },
+    "seconds": 1.3
+   },
+   "q8_0": {
+    "content": "The document is titled **Foreign Matter Found In Core Samples**.\n\nAccording to the table under that section, there are **2** pieces of Grass/Straw found in the core samples.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 39,
+     "prompt_tokens": 2119,
+     "total_tokens": 2158,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 7.5,
+    "identical_to_ref": false,
+    "common_prefix_chars": 23,
+    "similarity": 0.762
+   },
+   "q4_k_m": {
+    "content": "The document is titled **Foreign Matter Found In Core Samples**.\n\nThere are **2** pieces of grass/straw found in the core samples.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 31,
+     "prompt_tokens": 2119,
+     "total_tokens": 2150,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.5,
+    "identical_to_ref": false,
+    "common_prefix_chars": 23,
+    "similarity": 0.864
+   },
+   "q8_0_maxtok16k": {
+    "content": "The document is titled \"Foreign Matter Found In Core Samples.\" It reports that 2 pieces of grass/straw were found in the core samples.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 31,
+     "prompt_tokens": 3696,
+     "total_tokens": 3727,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 3.2,
+    "identical_to_ref": true,
+    "common_prefix_chars": 134,
+    "similarity": 1.0
+   }
+  }
+ },
+ {
+  "id": "diagram",
+  "prompt": "Explain what this diagram shows, stage by stage.",
+  "answers": {
+   "ref": {
+    "content": "This diagram illustrates the **life cycle of a dragonfly**, which undergoes **incomplete metamorphosis** (also known as hemimetabolism). Unlike butterflies or beetles, dragonflies do not have a pupal stage. Instead, they progress through three distinct stages: egg, nymph (larva), and adult.\n\nHere is the stage-by-stage breakdown based on the labels in your image:\n\n### **Stage A: The Egg**\n*   **What it is:** The cycle begins when an adult female dragonfly lays eggs, usually in or near water (often attaching them to submerged plants or dropping them directly into the water).\n*   **In the diagram:** Label **A** points to the small, oval-shaped egg.\n*   **What happens next:** After a period of incubation (which can range from a few weeks to several months depending on the species and temperature), the egg hatches.\n\n### **Stage B: The Nymph (or Larva)**\n*   **What it is:** The creature that hatches from the egg is called a nymph. This is the aquatic stage of the dragonfly's life.\n*   **In the diagram:** Label **B** shows the nymph. Notice it has legs and a distinct head but **no wings**. It looks somewhat like a miniature, wingless version of the adult but is adapted for life underwater.\n*   **Key characteristics:**\n    *   Nymphs are",
+    "reasoning": "",
+    "finish_reason": "length",
+    "usage": {
+     "prompt_tokens": 421,
+     "total_tokens": 721,
+     "completion_tokens": 300,
+     "prompt_tokens_details": null
+    },
+    "seconds": 9.0
+   },
+   "q8_0": {
+    "content": "This diagram illustrates the **life cycle of a dragonfly**, which undergoes **incomplete metamorphosis** (also known as hemimetabolism). Unlike butterflies or beetles, dragonflies do not have a pupal stage. Instead, they progress through three distinct stages: egg, nymph (larva), and adult.\n\nHere is the stage-by-stage breakdown based on the labels in your image:\n\n### **Stage A: The Egg**\n*   **What it is:** The cycle begins when an adult female dragonfly lays eggs, usually in or near water (often attaching them to submerged plants or dropping them directly into the water).\n*   **In the diagram:** Label **A** points to the small, oval-shaped egg.\n*   **What happens next:** After a period of incubation (which can range from a few weeks to several months depending on the species and temperature), the egg hatches.\n\n### **Stage B: The Nymph (or Larva)**\n*   **What it is:** The creature that hatches from the egg is called a nymph. This is the aquatic stage of the dragonfly's life.\n*   **In the diagram:** Label **B** shows the nymph. Notice it has legs and a distinct head but **no wings**. It looks somewhat like a miniature, wingless version of the adult but is adapted for life underwater.\n*   **What happens next:** The nymph lives underwater for a significant",
+    "reasoning": "",
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 300,
+     "prompt_tokens": 421,
+     "total_tokens": 721,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 10.6,
+    "identical_to_ref": false,
+    "common_prefix_chars": 1208,
+    "similarity": 0.96
+   },
+   "q4_k_m": {
+    "content": "This diagram illustrates the **life cycle of a dragonfly**, which undergoes **incomplete metamorphosis** (hemimetabolism). Unlike butterflies or beetles, dragonflies do not have a pupal stage. Instead, they progress through three distinct stages: egg, nymph (larva), and adult.\n\nHere is the stage-by-stage breakdown based on the labels in your image:\n\n### 1. Stage A: The Egg\n*   **What it is:** The cycle begins when an adult female dragonfly lays eggs, usually in or near water (often attaching them to submerged plants or dropping them directly into the water).\n*   **In the diagram:** Label **A** points to the small, oval-shaped egg.\n*   **Process:** After a period of incubation (which can range from a few weeks to several months depending on the species and temperature), the egg hatches.\n\n### 2. Stage B: The Nymph (Larva)\n*   **What it is:** The creature that hatches from the egg is called a **nymph** (sometimes referred to as a larva). This is the aquatic stage of the dragonfly's life.\n*   **In the diagram:** Label **B** shows the nymph. You can see it has legs and a distinct head, but no wings. It looks somewhat like a miniature, wingless version of the adult but is adapted for life underwater.\n*   **",
+    "reasoning": "",
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 300,
+     "prompt_tokens": 421,
+     "total_tokens": 721,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 4.5,
+    "identical_to_ref": false,
+    "common_prefix_chars": 106,
+    "similarity": 0.902
+   },
+   "q8_0_maxtok16k": {
+    "content": "This diagram illustrates the **life cycle of a dragonfly**, which undergoes **incomplete metamorphosis** (also known as hemimetabolism). Unlike butterflies or beetles, dragonflies do not have a pupal stage. Instead, they progress through three distinct stages: egg, nymph (larva), and adult.\n\nHere is the stage-by-stage breakdown based on the labels in your image:\n\n### **Stage A: The Egg**\n*   **What it is:** The cycle begins when an adult female dragonfly lays eggs, usually in or near water (often attaching them to submerged plants or dropping them directly into the water).\n*   **In the diagram:** Label **A** points to the small, oval-shaped egg.\n*   **What happens next:** After a period of incubation (which can range from a few weeks to several months depending on the species and temperature), the egg hatches.\n\n### **Stage B: The Nymph (or Larva)**\n*   **What it is:** The creature that hatches from the egg is called a nymph. This is the aquatic stage of the dragonfly's life.\n*   **In the diagram:** Label **B** shows the nymph. Notice it has legs and a distinct head but **no wings**. It looks somewhat like a miniature, wingless version of the adult but is adapted for life underwater.\n*   **What happens next:** The nymph lives underwater for a significant",
+    "reasoning": "",
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 300,
+     "prompt_tokens": 421,
+     "total_tokens": 721,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 5.5,
+    "identical_to_ref": false,
+    "common_prefix_chars": 1208,
+    "similarity": 0.96
+   }
+  }
+ },
+ {
+  "id": "screenshot",
+  "prompt": "Transcribe all the text on this web page, in reading order.",
+  "answers": {
+   "ref": {
+    "content": "Ember & Bean\nShop\nBrew Guide\nReviews\nContact\nCrafted for Coffee Lovers\nSmall-batch roasted beans, sourced from the world's finest farms. Experience the art of speciality coffee.\nExplore Our Roasts",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 776,
+     "total_tokens": 826,
+     "completion_tokens": 50,
+     "prompt_tokens_details": null
+    },
+    "seconds": 1.4
+   },
+   "q8_0": {
+    "content": "Ember & Bean\nShop\nBrew Guide\nReviews\nContact\nCrafted for Coffee Lovers\nSmall-batch roasted beans, sourced from the world's finest farms. Experience the art of speciality coffee.\nExplore Our Roasts",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 50,
+     "prompt_tokens": 776,
+     "total_tokens": 826,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.3,
+    "identical_to_ref": true,
+    "common_prefix_chars": 196,
+    "similarity": 1.0
+   },
+   "q4_k_m": {
+    "content": "Ember & Bean\nShop\nBrew Guide\nReviews\nContact\n\nCrafted for Coffee Lovers\n\nSmall-batch roasted beans, sourced from the world's finest farms. Experience the art of speciality coffee.\n\nExplore Our Roasts",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 50,
+     "prompt_tokens": 776,
+     "total_tokens": 826,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.1,
+    "identical_to_ref": false,
+    "common_prefix_chars": 45,
+    "similarity": 0.992
+   },
+   "q8_0_maxtok16k": {
+    "content": "Ember & Bean\nShop\nBrew Guide\nReviews\nContact\nCrafted for Coffee Lovers\nSmall-batch roasted beans, sourced from the world's finest farms. Experience the art of speciality coffee.\nExplore Our Roasts",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 50,
+     "prompt_tokens": 776,
+     "total_tokens": 826,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 1.3,
+    "identical_to_ref": true,
+    "common_prefix_chars": 196,
+    "similarity": 1.0
+   }
+  }
+ },
+ {
+  "id": "scene-text",
+  "prompt": "What is written in the image?",
+  "answers": {
+   "ref": {
+    "content": "The word written in the image is **Centrive**.\n\nIt appears to be a logo or signature written in a cursive, dotted style.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 101,
+     "total_tokens": 131,
+     "completion_tokens": 30,
+     "prompt_tokens_details": null
+    },
+    "seconds": 0.8
+   },
+   "q8_0": {
+    "content": "The word written in the image is **Centrive**.\n\nIt appears to be a stylized logo or signature, written in a cursive, dotted font.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 33,
+     "prompt_tokens": 101,
+     "total_tokens": 134,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 0.8,
+    "identical_to_ref": false,
+    "common_prefix_chars": 67,
+    "similarity": 0.932
+   },
+   "q4_k_m": {
+    "content": "The word written in the image is **Centrive**.\n\nIt appears to be a stylized logo or signature, written in a cursive, dotted font.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 33,
+     "prompt_tokens": 101,
+     "total_tokens": 134,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 0.7,
+    "identical_to_ref": false,
+    "common_prefix_chars": 67,
+    "similarity": 0.932
+   },
+   "q8_0_maxtok16k": {
+    "content": "The word written in the image is **Centrive**.\n\nIt appears to be a stylized logo or signature, written in a cursive, dotted font.",
+    "reasoning": "",
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 33,
+     "prompt_tokens": 101,
+     "total_tokens": 134,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "seconds": 3.7,
+    "identical_to_ref": false,
+    "common_prefix_chars": 67,
+    "similarity": 0.932
+   }
+  }
+ }
+]

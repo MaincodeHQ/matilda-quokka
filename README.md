@@ -6,10 +6,10 @@ Relay), so stock builds of these engines do not load it yet. Each folder here ad
 
 | Folder | Engine | What it adds | Tested on |
 |---|---|---|---|
-| [`vllm/`](vllm/) | vLLM 0.23 to 0.33 | `matilda-quokka-vllm` plugin, container recipes for AMD and NVIDIA | MI355X, H200 |
-| [`sglang/`](sglang/) | SGLang 1.0.0 | `matilda-quokka-sglang` package, container recipes | MI355X |
-| [`llamacpp/`](llamacpp/) | llama.cpp `b13085` | patch adding the `quokka` architecture, GGUF conversion, `llama-server` images | CPU, MI355X |
-| [`ollama/`](ollama/) | Ollama (source build) | build script against the patched llama.cpp, Modelfile | MI355X |
+| [`vllm/`](vllm/) | vLLM 0.23 to 0.33 | `matilda-quokka-vllm` plugin (text and image input), container recipes for AMD and NVIDIA | MI355X, H200 (image input: MI355X) |
+| [`sglang/`](sglang/) | SGLang 1.0.0 | `matilda-quokka-sglang` package (text only), container recipes | MI355X |
+| [`llamacpp/`](llamacpp/) | llama.cpp `b13085` | patch adding the `quokka` architecture, GGUF conversion and the image projector (text and image input), `llama-server` images | CPU, MI355X |
+| [`ollama/`](ollama/) | Ollama (source build) | build script against the patched llama.cpp, Modelfile (text and image input) | MI355X (image input: CPU) |
 
 With Transformers the model needs none of this: load it with `trust_remote_code=True` as the model card shows.
 
@@ -30,6 +30,9 @@ vllm serve Maincode/Matilda-Quokka-1-40B --served-model-name Matilda-Quokka-1 \
   --enable-prefix-caching --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder
 ```
 
+Image input is on by default in vLLM: send OpenAI-style `image_url` content parts (examples in
+[`vllm/README.md`](vllm/README.md#image-input)). Add `--language-model-only` to serve text only.
+
 The weights take about 73 GiB in bfloat16: one 141 GB or larger GPU, or two 80 GB GPUs with
 `--tensor-parallel-size 2` (two-GPU serving is not tested yet).
 
@@ -37,7 +40,9 @@ The weights take about 73 GiB in bfloat16: one 141 GB or larger GPU, or two 80 G
 
 Quantised files are in [Maincode/Matilda-Quokka-1-40B-GGUF](https://huggingface.co/Maincode/Matilda-Quokka-1-40B-GGUF).
 They need llama.cpp built with the patch in [`llamacpp/patches/`](llamacpp/patches/). Stock llama.cpp, Ollama and
-LM Studio stop with `unknown model architecture: 'quokka'`.
+LM Studio stop with `unknown model architecture: 'quokka'`. For image input add the projector file:
+`llama-server -m Matilda-Quokka-1-40B-Q4_K_M.gguf --mmproj Matilda-Quokka-1-40B-mmproj-F16.gguf --jinja` (examples in
+[`llamacpp/README.md`](llamacpp/README.md#image-input)).
 
 ## Recorded results
 
@@ -48,3 +53,8 @@ is from the release weights.
 ## Licence
 
 Apache 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). The llama.cpp patch applies to MIT-licensed code.
+
+## Changelog
+
+- 2026-12-18: image input added to the vLLM plugin and images (Quokka image tower); SGLang loads the new checkpoint as text only.
+- 2026-12-18: image input added to llama.cpp and Ollama (projector file `Matilda-Quokka-1-40B-mmproj-F16.gguf`).

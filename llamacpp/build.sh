@@ -14,5 +14,5 @@ case "$BACKEND" in
     *) echo "unknown backend $BACKEND" >&2; exit 1 ;;
 esac
 cmake -S "$SRC" -B "$BUILD" "${args[@]}"
-cmake --build "$BUILD" --config Release -j "$JOBS" --target llama-cli llama-server llama-quantize llama-perplexity llama-completion llama-bench llama-tokenize
+cmake --build "$BUILD" --config Release -j "$JOBS" --target llama-cli llama-mtmd-cli llama-server llama-quantize llama-perplexity llama-completion llama-bench llama-tokenize
 echo "binaries in $BUILD/bin"

@@ -13,7 +13,7 @@ RUN ./fetch-and-patch.sh /src/llama.cpp
 RUN cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON \
         -DLLAMA_BUILD_TESTS=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
     && cmake --build build -j "$JOBS" \
-    && mkdir -p /out && cp build/bin/llama-server build/bin/llama-cli build/bin/llama-quantize /out/ \
+    && mkdir -p /out && cp build/bin/llama-server build/bin/llama-cli build/bin/llama-mtmd-cli build/bin/llama-quantize /out/ \
     && find build -name "*.so*" -exec cp -P {} /out/ \;
 
 FROM docker.io/library/ubuntu:${UBUNTU_VERSION} AS server

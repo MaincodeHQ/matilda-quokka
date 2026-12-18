@@ -1,7 +1,7 @@
 # Matilda Quokka 1 on vLLM
 
 Serve [Maincode/Matilda-Quokka-1-40B](https://huggingface.co/Maincode/Matilda-Quokka-1-40B) with an OpenAI-compatible
-API, reasoning parsing and tool calling. Two ways:
+API, reasoning parsing, tool calling and image input. Two ways:
 
 1. **Container image** (`Containerfile.rocm` for AMD Instinct, `Containerfile.cuda` for NVIDIA): stock vLLM 0.23.0 plus
    the plugin and the right defaults.
@@ -15,6 +15,7 @@ API, reasoning parsing and tool calling. Two ways:
 | `quokka-serve` | Image entrypoint: `vllm serve` with the image defaults first, your flags after (yours win) |
 | `run.sh` | Quick-start wrapper for either image |
 | `test/smoke_test.py` | End-to-end check of a running server (chat, reasoning, tool calls, greedy comparison, throughput) |
+| `test/image_test.py` | Sends images to a running server, or to two servers to compare their answers |
 | `test/tokenizer_nll.py` | Checks which tokenizer split the model expects |
 
 ## Quick start: AMD Instinct (ROCm)
@@ -75,8 +76,18 @@ Set by the plugin rather than by a flag: the linear-attention recurrent state is
 `mamba_ssm_dtype: float32`; with a bf16 state the output drifts as the context grows). If you see a warning that the
 config hook is missing, add `--mamba-ssm-cache-dtype float32`.
 
-Not needed: `--trust-remote-code` (the plugin registers the config and model with vLLM; the repository's remote code is
-for plain `transformers`), and `--language-model-only` (the release is text-only).
+Not needed: `--trust-remote-code` (the plugin registers the config, model and image processor with vLLM; the
+repository's remote code is for plain `transformers`).
+
+Image input is on by default. Useful flags for it:
+
+| Flag | What it does |
+|---|---|
+| `--language-model-only` | Text only: the image tower is not loaded and image parts are rejected. Text answers are the same either way |
+| `--limit-mm-per-prompt '{"image": 4}'` | Maximum number of images per request |
+| `--mm-processor-kwargs '{"size": {"shortest_edge": 65536, "longest_edge": 4194304}}'` | Pixel range images are resized into (defaults: 65,536 to 16,777,216 pixels). Each 32x32 pixel block becomes one token, so a smaller maximum means fewer tokens per image |
+
+Video input is not supported.
 
 ## Example requests
 
@@ -122,13 +133,38 @@ r = client.chat.completions.create(model="Matilda-Quokka-1", messages=messages, 
 print(r.choices[0].message.content)
 ```
 
+## Image input
+
+Send images as OpenAI-style `image_url` content parts, either as a URL the server can fetch or as a base64 data URL.
+
+```bash
+# image from a URL
+curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "Matilda-Quokka-1",
+  "messages": [{"role": "user", "content": [
+    {"type": "image_url", "image_url": {"url": "https://example.com/photo.jpg"}},
+    {"type": "text", "text": "What is in this picture?"}]}]}'
+
+# local file as a base64 data URL
+IMG=$(base64 -w0 photo.png)
+curl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{
+  "model": "Matilda-Quokka-1",
+  "chat_template_kwargs": {"enable_thinking": false},
+  "messages": [{"role": "user", "content": [
+    {"type": "image_url", "image_url": {"url": "data:image/png;base64,'"$IMG"'"}},
+    {"type": "text", "text": "Read out the text in this image."}]}]}'
+```
+
+With the `openai` Python client, pass the same content list as the message `content`. An image of W x H pixels
+(after resizing into the pixel range above) takes about W x H / 1024 prompt tokens.
+
 ## Sampling, context and memory
 
 - Recommended sampling: `temperature 1.0`, `top_p 0.95`, `top_k 20` (also the repository's `generation_config.json`,
   which vLLM applies by default). Lower temperatures make long reasoning loops more likely. Allow long outputs: hard
   problems can use tens of thousands of reasoning tokens (`max_tokens` up to 64000).
 - Context: 262,144 tokens (the default `--max-model-len`).
-- Memory, measured on one AMD Instinct MI355X (288 GB) with the ROCm image defaults: weights take 72.9 GiB; at the default
+- Memory, measured on one AMD Instinct MI355X (288 GB) with the ROCm image defaults and image input off: weights take 72.9 GiB (the image tower adds about 0.9 GiB); at the default
   `--gpu-memory-utilization 0.92` vLLM reports 187.8 GiB of KV cache, 2,003,100 tokens, enough for 7.6 concurrent
   requests at the full 262,144-token context. One layer in four keeps a KV cache; the rest keep a fixed-size
   recurrent state per sequence.
@@ -163,3 +199,9 @@ split at a token where the two leading candidates are tied or within two bfloat1
 - vLLM 0.34 and later (not supported, see the plugin README).
 - Tensor parallelism, pipeline parallelism and speculative decoding: the plugin keeps vLLM's code paths for these, but
   this release was checked on a single GPU.
+- Image input on NVIDIA GPUs: the CUDA image is built with the same plugin, but image input has only been run on MI355X.
+
+## Changelog
+
+- 2026-12-18: image input added (Quokka image tower). The plugin registers `QuokkaForConditionalGeneration`; text-only
+  serving with `--language-model-only`.

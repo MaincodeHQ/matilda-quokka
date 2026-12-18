@@ -1,5 +1,5 @@
 diff --git a/conversion/__init__.py b/conversion/__init__.py
-index 879efb2..1d8d82c 100644
+index 879efb2..93dd144 100644
 --- a/conversion/__init__.py
 +++ b/conversion/__init__.py
 @@ -307,6 +307,8 @@ TEXT_MODEL_MAP: dict[str, str] = {
@@ -11,11 +11,19 @@ index 879efb2..1d8d82c 100644
      "Qwen4ExpForCausalLM": "qwen4exp",
      "Qwen4ExpForConditionalGeneration": "qwen4exp",
      "Qwen4MoeForCausalLM": "qwen4exp",
+@@ -457,6 +459,7 @@ MMPROJ_MODEL_MAP: dict[str, str] = {
+     "OpenJevModel": "qwen3vl",
+     "H2OLightningModel": "h2o_lightning",
+     "Qwen3_5ForConditionalGeneration": "qwen3vl",
++    "QuokkaForConditionalGeneration": "qwen3vl",
+     "Qwen3_5MoeForConditionalGeneration": "qwen3vl",
+     "Qwen4ExpForConditionalGeneration": "qwen4exp",
+     "Qwen4MoeForConditionalGeneration": "qwen4exp",
 diff --git a/conversion/qwen.py b/conversion/qwen.py
-index 02e4cb3..cd8c29c 100644
+index 02e4cb3..8e0000d 100644
 --- a/conversion/qwen.py
 +++ b/conversion/qwen.py
-@@ -777,6 +777,35 @@ class Qwen3_5TextModel(_Qwen35MRopeMixin, _LinearAttentionVReorderBase):
+@@ -777,6 +777,41 @@ class Qwen3_5TextModel(_Qwen35MRopeMixin, _LinearAttentionVReorderBase):
          self._try_set_pooling_type()
  
  
@@ -31,6 +39,12 @@ index 02e4cb3..cd8c29c 100644
 +        if not hasattr(transformers, "Qwen3_5Tokenizer"):
 +            transformers.Qwen3_5Tokenizer = transformers.Qwen3_5TokenizerFast = transformers.Qwen2TokenizerFast
 +        super().set_vocab()
++
++    @classmethod
++    def filter_tensors(cls, item: tuple[str, Callable[[], Tensor]]) -> tuple[str, Callable[[], Tensor]] | None:
++        if item[0].startswith("model.image_tower."):
++            return None
++        return super().filter_tensors(item)
 +
 +    def set_gguf_parameters(self):
 +        super().set_gguf_parameters()
@@ -51,6 +65,35 @@ index 02e4cb3..cd8c29c 100644
  @ModelBase.register("MiniCPMOCRForSequenceClassification")
  class MiniCPMOCRSeqClsModel(Qwen3_5TextModel):
      # OCR consistency judge: Qwen3.5 VL trunk with a value head read at the last token
+diff --git a/conversion/qwen3vl.py b/conversion/qwen3vl.py
+index ecffdae..adadd8c 100644
+--- a/conversion/qwen3vl.py
++++ b/conversion/qwen3vl.py
+@@ -152,6 +152,24 @@ class Qwen3VLVisionModel(MmprojModel):
+         yield from MmprojModel.modify_tensors(self, data_torch, name, bid)
+ 
+ 
++@ModelBase.register("QuokkaForConditionalGeneration")
++class QuokkaImageTowerModel(Qwen3VLVisionModel):
++    # Quokka image tower: the same tower and projector as above, stored under model.image_tower.*
++
++    def set_gguf_parameters(self):
++        super().set_gguf_parameters()
++        # smallest image size of the processor, so small images get the same number of tokens as in transformers
++        if (min_pixels := self.preprocessor_config.get("size", {}).get("shortest_edge")) is not None:
++            self.gguf_writer.add_vision_min_pixels(int(min_pixels))
++
++    @classmethod
++    def filter_tensors(cls, item: tuple[str, Callable[[], Tensor]]) -> tuple[str, Callable[[], Tensor]] | None:
++        name, gen = item
++        if name.startswith("model.image_tower."):
++            name = name.replace("model.image_tower.", "visual.", 1)
++        return super().filter_tensors((name, gen))
++
++
+ @ModelBase.register("MiniCPMOCRForSequenceClassification")
+ class MiniCPMOCRSeqClsVisionModel(Qwen3VLVisionModel):
+     def set_gguf_parameters(self):
 diff --git a/gguf-py/gguf/constants.py b/gguf-py/gguf/constants.py
 index 0bb95db..acabf98 100644
 --- a/gguf-py/gguf/constants.py
@@ -315,7 +358,7 @@ index 2c93e16..99977a8 100644
      quantize &= name.find("ffn_gate_tid2eid.weight") == std::string::npos;
  
 diff --git a/src/models/models.h b/src/models/models.h
-index ebb1f21..82c6d81 100644
+index ebb1f21..85f16e7 100644
 --- a/src/models/models.h
 +++ b/src/models/models.h
 @@ -3256,6 +3256,15 @@ struct llama_model_qwen4exp : public llama_model_base {

@@ -7,6 +7,8 @@ import logging
 import os
 
 ARCH = "QuokkaForCausalLM"
+# Checkpoints that include the image tower; SGLang serves them text only.
+TEXT_ONLY_ARCH = "QuokkaForConditionalGeneration"
 STOCK_ARCH = "Qwen3_5ForCausalLM"
 
 logger = logging.getLogger(__name__)
@@ -46,4 +48,4 @@ def _register_arch_name() -> None:
         archs = getattr(overrides, name, None)
         if archs is None or STOCK_ARCH not in archs:
             raise RuntimeError(f"this SGLang has no {name} entry for {STOCK_ARCH}; the plugin needs updating")
-        setattr(overrides, name, frozenset(archs) | {ARCH})
+        setattr(overrides, name, frozenset(archs) | {ARCH, TEXT_ONLY_ARCH})

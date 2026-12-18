@@ -58,11 +58,16 @@ class QuokkaForCausalLM(qwen3_5_text.Qwen3_5ForCausalLM):
     def load_weights(self, weights: Iterable[Tuple[str, torch.Tensor]]):
         def text_weights():
             for name, tensor in weights:
-                if name.startswith("model.visual.") or name.startswith("mtp."):
+                if name.startswith(("model.visual.", "model.image_tower.", "mtp.")):
                     continue
                 yield name.replace("model.language_model.", "model.", 1), tensor
 
         return super().load_weights(text_weights())
 
 
-EntryClass = QuokkaForCausalLM
+class QuokkaForConditionalGeneration(QuokkaForCausalLM):
+    # The checkpoint's image tower is skipped: image input is not supported on SGLang yet.
+    pass
+
+
+EntryClass = [QuokkaForCausalLM, QuokkaForConditionalGeneration]

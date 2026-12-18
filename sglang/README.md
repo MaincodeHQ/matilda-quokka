@@ -3,7 +3,13 @@
 Matilda Quokka 1 is a 40B Retrofit Transformer: hybrid layers (Gated DeltaNet linear attention with a recurrent
 state, and full attention every fourth layer) with one fp32 affine Relay layer on the residual stream after
 layer `relay_after_layer`. Stock SGLang does not know the `quokka` model type; this folder adds it as a small
-out-of-tree package. SGLang itself is not patched. Text only.
+out-of-tree package. SGLang itself is not patched.
+
+**Text only on SGLang.** The checkpoint also has an image tower (`QuokkaForConditionalGeneration`); this package loads
+the language model and skips the tower's weights, so requests that contain images are rejected. For image input use
+the [vLLM image or plugin](../vllm/). SGLang 1.0.0 switches its image handling on by architecture name in many places
+(multimodal architecture list, processor registry, scheduler and cache settings), so adding the image tower needs
+changes in SGLang itself or a much larger package; that is not done in this release.
 
 ## Contents
 
@@ -72,10 +78,12 @@ builds it with `cargo` on the first server start (about a minute, needs network 
   treats the model as a hybrid model: it allocates the GDN recurrent-state pool, keeps that state in the dtype the
   checkpoint asks for (`mamba_ssm_dtype: float32`), and builds the upstream hybrid layers.
 - Registers `QuokkaForCausalLM`: the upstream text-only causal LM class it builds on, with a backbone that applies the Relay layer.
+  The checkpoint's architecture name `QuokkaForConditionalGeneration` maps to the same text-only class; the image tower's
+  weights (`model.image_tower.*`) are not loaded.
   After layer `relay_after_layer` the full residual stream (layer output plus residual) is mapped to `W x + b` in fp32,
   cast back to bf16, and enters the next layer as a fresh stream. Weights load from the checkpoint as they are
   (`model.relay.{weight,bias}` for the Relay layer, the upstream parameter names for everything else).
-- Adds `QuokkaForCausalLM` to the architectures for which SGLang uses its hybrid prefix cache (the one that also keeps
+- Adds both architecture names to the ones for which SGLang uses its hybrid prefix cache (the one that also keeps
   recurrent state), alongside the upstream hybrid architecture it builds on.
 
 ## Tests (`test/`)
@@ -109,3 +117,8 @@ vLLM 0.23.0 reference serving the same weights (`test/results/`):
 ## Licence
 
 Apache 2.0.
+
+## Changelog
+
+- 2026-12-18 (0.2.0): loads the checkpoint with the image tower (`QuokkaForConditionalGeneration`) as a text-only
+  model; image input is not supported on SGLang yet.

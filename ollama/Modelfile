@@ -2,6 +2,8 @@
 # stock Ollama cannot load the `quokka` architecture.
 #   ollama create matilda-quokka-1 -f Modelfile
 FROM ./Matilda-Quokka-1-40B-Q4_K_M.gguf
+# image input (Quokka image tower); remove this line for a text-only model
+FROM ./Matilda-Quokka-1-40B-mmproj-F16.gguf
 
 # No TEMPLATE on purpose: the chat template embedded in the GGUF (thinking on/off, tool calls) is run by
 # llama-server through Ollama's native chat path; `think` maps to the template's enable_thinking switch.
